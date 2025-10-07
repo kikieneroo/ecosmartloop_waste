@@ -1,0 +1,32 @@
+# Core ML / AI
+#tensorflow-macos==2.16.1       # For Mac install
+#tensorflow-metal==1.1.0        # For Mac install
+scikit-learn==1.5.1
+numpy==1.26.4
+pandas==2.2.3
+
+# Data handling & augmentation
+Pillow==11.0.0
+opencv-python==4.9.0.80
+
+# Visualization
+matplotlib==3.9.2
+
+# Utilities
+jupyter==1.0.0
+notebook==7.2.2
+
+# Security & API features
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+pydantic==2.9.2
+pydantic-settings==2.6.1
+passlib[bcrypt]==1.7.4
+argon2-cffi==23.1.0
+python-jose[cryptography]==3.3.0
+filetype==1.2.0
+sqlmodel==0.0.22
+alembic==1.13.2
+email-validator==2.3.0
+psycopg2-binary==2.9.9    # PostgreSQL driver

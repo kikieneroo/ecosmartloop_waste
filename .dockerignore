@@ -1,0 +1,41 @@
+# === Python caches and virtual envs ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db-journal
+*.sqlite3
+venv*/
+.env
+activate_venv.sh
+
+# === Model training artifacts (keep only deployable model) ===
+data/
+eval/
+sample_images/
+src/
+tests/
+uploads/
+reports/
+
+# Large model checkpoints and logs
+models/transfer_4bin/best_model_phase1.keras
+models/transfer_4bin/best_model_phase2.keras
+models/transfer_4bin/best_model.keras
+models/transfer_4bin/history.csv
+models/transfer_4bin/training_curves.png
+models/transfer_4bin/training_phase1.csv
+models/transfer_4bin/training_phase2.csv
+models/transfer_4bin/training_log.csv
+
+# === Docs, local configs, and reference files ===
+Dockerfile copy
+command_reference.txt
+
+# === OS / IDE junk ===
+.DS_Store
+*.log
+.idea/
+.vscode/
+.git/
+.gitignore
