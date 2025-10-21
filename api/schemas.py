@@ -1,48 +1,35 @@
-# ecosmartloop_ai/api/schemas.py
-from pydantic import BaseModel, EmailStr, field_validator
-import re
-from typing import Optional
+from pydantic import BaseModel, EmailStr
+from typing import Optional, Dict
+from datetime import datetime
 
-PASSWORD_REGEX = re.compile(
-    r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
-)
+class OrganizationCreate(BaseModel):
+    name: str
+    slug: Optional[str] = None
+    description: Optional[str] = None
+
+class OrganizationRead(OrganizationCreate):
+    id: str
+    created_at: datetime
+    updated_at: datetime
 
 class UserCreate(BaseModel):
+    name: str
     email: EmailStr
-    password: str
-    role: str = "student"
+    role: str = "user"
+    organization_id: Optional[str] = None
 
-    @field_validator("password")
-    @classmethod
-    def strong_password(cls, v: str) -> str:
-        if not PASSWORD_REGEX.match(v):
-            raise ValueError("Password must be ≥8 chars and include upper, lower, and a digit.")
-        return v
+class UserRead(UserCreate):
+    id: str
+    created_at: datetime
+    updated_at: datetime
 
-class UserPublic(BaseModel):
-    id: int
-    email: EmailStr
-    role: str
-    is_active: bool
-
-class Token(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
-
-class TokenPayload(BaseModel):
-    sub: str
-    role: str
-    exp: int
-
-class LoginRequest(BaseModel):
-    email: EmailStr
-    password: str
-
-class PredictionResponse(BaseModel):
-    label: str
+class WasteClassificationCreate(BaseModel):
+    user_id: Optional[str]
+    prediction: str
     confidence: float
-    filename: str
+    image_path: Optional[str] = None
 
-class AnalyticsSummary(BaseModel):
-    total_predictions: int
-    top_labels: list[str]
+class WasteClassificationRead(WasteClassificationCreate):
+    id: str
+    created_at: datetime
+    updated_at: datetime

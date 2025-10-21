@@ -1,0 +1,8 @@
+{
+  "timestamp": "2025-10-20_14-18-59",
+  "train_samples": 1,
+  "val_samples": 1,
+  "epochs": 2,
+  "final_val_accuracy": 0.5,
+  "model_key": "models/transfer_4bin/transfer_model_retrained_20251020_141916.keras"
+}
